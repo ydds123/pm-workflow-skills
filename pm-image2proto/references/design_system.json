@@ -1,0 +1,38 @@
+{
+  "colors": {
+    "background": "#030a2b",
+    "primary": "#1f67ff",
+    "primary_glow": "#49b8ff",
+    "panel_bg": "rgba(5, 19, 60, 0.72)",
+    "panel_inner": "rgba(11, 34, 90, 0.82)",
+    "panel_border": "rgba(87, 154, 255, 0.45)",
+    "text_primary": "#e9f3ff",
+    "text_regular": "#9db7eb",
+    "text_muted": "#5d79b7",
+    "accent_cyan": "#3de1ff",
+    "accent_blue": "#5a9dff",
+    "accent_green": "#61ff9f",
+    "accent_orange": "#ffbb4f",
+    "accent_red": "#ff5d76",
+    "accent_pink": "#ff5adf"
+  },
+  "components": {
+    "topbar_height": "42px",
+    "sidebar_width": "220px",
+    "right_panel_width": "206px",
+    "panel_border_radius": "8px",
+    "chip_height": "22px",
+    "small_card_height": "86px",
+    "button_height": "28px"
+  },
+  "icon_style": "HUD line icon, thin stroke, cyan glow, no fill",
+  "font_family": "'Segoe UI', 'Microsoft YaHei', sans-serif",
+  "patterns": [
+    "three-column layout with central map",
+    "left stacked metric cards",
+    "right stacked analytics panels",
+    "neon border with inner shadow",
+    "map parcel overlays with color coding",
+    "floating marker badges"
+  ]
+}
