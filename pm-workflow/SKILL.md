@@ -36,6 +36,14 @@ triggers:
 - 不要跳过当前阶段直接把需求硬收敛成 PRD。
 - 不要改写已有 `pm-*` skills 的职责边界。
 
+## PM artifact consistency rule
+
+When this skill creates or edits workflow routing/reference Markdown, apply `/pm-artifact-consistency`:
+- Keep routing references, stage signals, and artifact-storage rules aligned.
+- If adding, renaming, or removing a PM skill route, update the related route matrix, stage signals, handoff rules, and storage rules where applicable.
+- For explicit cross-file synchronization requests, route to `/pm-artifact-consistency`.
+- If synchronization affects frozen, archived, conflicting, or high-risk content, report the affected files and ask before editing them.
+
 ## 先读取参考规则
 
 开始判断前，先读取：
@@ -106,12 +114,14 @@ triggers:
 - `/pm-find-solution`
 - `/pm-feature-design`
 - `/pm-flow-design`
+- `/pm-data-model-design`
 - `/pm-page-design`
 - `/pm-build-prototype`
 - `/pm-design-heuristic-review`
 - `/pm-create-prd`
 - `/pm-check-prd`
 - `/pm-evolve-skills`
+- `/pm-artifact-consistency`
 
 输出时用 `handoff-rules.md` 的口径。
 
@@ -121,12 +131,14 @@ triggers:
 - 需求清楚但无方案 → `/pm-find-solution`
 - 方案已定但无功能模块 → `/pm-feature-design`
 - 功能模块已定但无流程 → `/pm-flow-design`
+- 功能模块已定且需要实体关系、ER 图、数据模型或数据表设计 → `/pm-data-model-design`
 - 流程已定但无页面结构 → `/pm-page-design`
 - 页面结构已定要出原型 → `/pm-build-prototype`
 - 页面结构、原型、可访问页面要做质量把关 → `/pm-design-heuristic-review`
 - 前面产物较完整要收敛文档 → `/pm-create-prd`
 - 已有 PRD/方案文档要审查 → `/pm-check-prd`
 - 用户要把真实问题沉淀成 PM skill 规则 → `/pm-evolve-skills`
+- 用户要保持多份 PM 产物跨文件同步、建立产物索引、修改后自动检查并同步相关文件 → `/pm-artifact-consistency`
 
 ## 风格要求
 

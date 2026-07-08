@@ -31,6 +31,14 @@ If this skill writes a process artifact file, default to:
 
 Never write business artifacts into the skill directory, `~/.gstack/`, or temp directories. Write drafts to the session path by default. Before writing anything into the project archive path, always ask the user to confirm whether that specific path should be used, because the archive location may need adjustment. After writing, say where the file was written.
 
+## PM artifact consistency rule
+
+When this skill creates or edits a PM Markdown artifact, apply `/pm-artifact-consistency`:
+- Add or update artifact frontmatter and the project artifact index.
+- Mark page inventory, page fields, interaction states, actions, entry/exit paths, and component patterns as facts owned by this artifact unless the project index says otherwise.
+- After any page, field, state, action, or component-pattern change, scan upstream/downstream impact and automatically synchronize low-risk changes in related active artifacts.
+- If synchronization affects frozen, archived, conflicting, or high-risk content, report the affected files and ask before editing them.
+
 ## Preamble (run first)
 
 ```bash
@@ -62,6 +70,7 @@ You do NOT write code or draw wireframes. You produce a structured page spec tha
 
 ## Inputs
 - Page inventory from /pm-flow-design (list of pages with entry/exit)
+- Data model / ER output from /pm-data-model-design, if available
 - Feature module list from /pm-feature-design
 - Role list
 - Optionally: competitor page references, existing system screenshots
@@ -70,7 +79,8 @@ You do NOT write code or draw wireframes. You produce a structured page spec tha
 1. Confirm a page inventory exists from flow design
 2. Confirm each page has a defined role (who sees it)
 3. Check if any pages can reuse existing pages via permission control rather than building new ones
-4. **🆕 扫描目标项目规范：** 如果目标项目路径已知，必须先读取 `references/project-conventions.md` 了解需要扫描的维度，然后扫描目标项目的实际代码（`package.json`、代表性业务页面的 `index.tsx`、`components/`、`config/routes.ts`），提取组件选用规则、文件组织、表单模式、数据层模式。禁止在不扫描目标项目的情况下使用 skill 默认的组件示例（如 `ModalForm`、裸 `ProTable`、ProTable 内置 `search`）。
+4. For forms, lists, details, statuses, and reports, check whether fields can trace back to confirmed entities and relationships; if entity relationships are unclear, route back to /pm-data-model-design before finalizing page fields
+5. **🆕 扫描目标项目规范：** 如果目标项目路径已知，必须先读取 `references/project-conventions.md` 了解需要扫描的维度，然后扫描目标项目的实际代码（`package.json`、代表性业务页面的 `index.tsx`、`components/`、`config/routes.ts`），提取组件选用规则、文件组织、表单模式、数据层模式。禁止在不扫描目标项目的情况下使用 skill 默认的组件示例（如 `ModalForm`、裸 `ProTable`、ProTable 内置 `search`）。
 
 ## Page Design Method
 

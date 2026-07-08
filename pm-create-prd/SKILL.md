@@ -1,6 +1,6 @@
 ---
 name: pm-create-prd
-description: 根据用户提供的业务上下文，生成结构化的 B端 PRD 文档（含初始内容）。当用户要求创建、撰写、生成 PRD、需求文档、产品方案、系统设计文档时自动触发，即使用户只说"帮我写个 PRD/方案/需求文档"。适合接在 /pm-requirement-analysis、/pm-find-solution、/pm-feature-design、/pm-flow-design、/pm-page-design、/pm-build-prototype 或 /pm-design-heuristic-review 之后，把前面的产物收敛成正式文档。
+description: 根据用户提供的业务上下文，生成结构化的 B端 PRD 文档（含初始内容）。当用户要求创建、撰写、生成 PRD、需求文档、产品方案、系统设计文档时自动触发，即使用户只说"帮我写个 PRD/方案/需求文档"。适合接在 /pm-requirement-analysis、/pm-find-solution、/pm-feature-design、/pm-flow-design、/pm-data-model-design、/pm-page-design、/pm-build-prototype 或 /pm-design-heuristic-review 之后，把前面的产物收敛成正式文档。
 ---
 
 # /pm-create-prd
@@ -13,7 +13,7 @@ description: 根据用户提供的业务上下文，生成结构化的 B端 PRD 
 
 - 用户提供的业务上下文和需求背景（自由文本、会议纪要、简要描述等均可）
 - 或通过 `$ARGUMENTS` 传入的文件路径
-- 前序 PM 产物：需求分析、方案、功能拆解、流程、页面规格、原型说明
+- 前序 PM 产物：需求分析、方案、功能拆解、流程、数据模型设计、页面规格、原型说明
 - 如果已有 `/pm-design-heuristic-review` 结论，必须一并吸收其 blockers / warnings / backflow 建议
 
 如有参数传入，优先作为输入源：
@@ -28,6 +28,15 @@ If this skill writes a PRD file, default to:
 - filename: `YYYY-MM-DD_主题_PRD.md`
 
 Never write PRD artifacts into the skill directory, `~/.gstack/`, or temp directories. Write drafts to the session path by default. Before writing anything into the project archive path, always ask the user to confirm whether that specific path should be used, because the archive location may need adjustment. After writing, say where the file was written.
+
+## PM artifact consistency rule
+
+When this skill creates or edits a PRD artifact, apply `/pm-artifact-consistency`:
+- Read the project artifact index before writing the PRD.
+- Add or update PRD frontmatter and the project artifact index.
+- Treat the PRD as the final delivery view, not as the automatic source of truth for upstream process facts unless the index marks the PRD as confirmed source.
+- After PRD edits, scan upstream/downstream impact and automatically synchronize low-risk terminology, status, role, and scope alignment in related active artifacts.
+- If the PRD conflicts with upstream source-of-truth artifacts, report the conflict and ask before rewriting upstream files.
 
 ## 生成流程
 
@@ -153,6 +162,7 @@ Never write PRD artifacts into the skill directory, `~/.gstack/`, or temp direct
 5. **结构化优先**：表格、列表、Mermaid 图表优先于大段叙述。
 6. **图表使用 Mermaid**：架构图、流程图、状态机、ER 模型等全部使用 Mermaid 代码块生成，不使用 ASCII 伪图。
 7. **不得丢失上游质量结论**：如果页面设计或原型审查已经指出 blockers / warnings，PRD 必须在相应章节吸收这些问题，或在待决事项中显式登记，不能假装问题不存在。
+8. **数据模型来源一致**：如果已有 `/pm-data-model-design` 产物，第10章数据模型图必须优先吸收其 ER 图、实体字段、状态枚举和待确认问题；没有该产物时，不要凭空发明与流程不一致的实体关系。
 
 ### 图表生成规则
 

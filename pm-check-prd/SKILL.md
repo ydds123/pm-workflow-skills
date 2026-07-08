@@ -28,6 +28,14 @@ If this skill writes a review artifact file, default to:
 
 Never write review artifacts into the skill directory, `~/.gstack/`, or temp directories. Write drafts to the session path by default. Before writing anything into the project archive path, always ask the user to confirm whether that specific path should be used, because the archive location may need adjustment. After writing, say where the file was written.
 
+## PM artifact consistency rule
+
+When reviewing a PRD or related PM artifact set, apply `/pm-artifact-consistency`:
+- Read the project artifact index when available.
+- Include cross-file consistency in the review scope: flow order, entity relations, status enums, roles, prompts, online/offline boundaries, page fields, and pending questions.
+- If low-risk drift is found in active supporting artifacts and the user asked for fixes, synchronize it directly.
+- If drift affects frozen, archived, conflicting, or high-risk content, report the affected files and ask before editing them.
+
 ## 审查前的准备
 
 1. 完整阅读文档后再对各维度进行评判。

@@ -31,6 +31,14 @@ If this skill writes a process artifact file, default to:
 
 Never write business artifacts into the skill directory, `~/.gstack/`, or temp directories. Write drafts to the session path by default. Before writing anything into the project archive path, always ask the user to confirm whether that specific path should be used, because the archive location may need adjustment. After writing, say where the file was written.
 
+## PM artifact consistency rule
+
+When this skill creates or edits a PM Markdown artifact, apply `/pm-artifact-consistency`:
+- Add or update artifact frontmatter and the project artifact index.
+- Mark skill-evolution findings, earliest responsible stage, proposed rule changes, and affected skill list as facts owned by this artifact unless the project index says otherwise.
+- If this skill changes PM artifacts or PM skill documentation, scan upstream/downstream impact and automatically synchronize low-risk related changes.
+- If synchronization affects frozen, archived, conflicting, or high-risk content, report the affected files and ask before editing them.
+
 ## Preamble (run first)
 
 ```bash

@@ -1,0 +1,4 @@
+interface:
+  display_name: "PM Artifact Consistency"
+  short_description: "Keep PM artifacts indexed and synchronized"
+  default_prompt: "Use pm-artifact-consistency to add artifact metadata, build the PM artifact index, scan change impact, and synchronize related PM files."

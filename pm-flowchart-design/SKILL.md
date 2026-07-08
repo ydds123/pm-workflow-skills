@@ -30,6 +30,14 @@ triggers:
 <!-- AUTO-GENERATED from SKILL.md.tmpl — do not edit directly -->
 <!-- Regenerate: bun run gen:skill-docs -->
 
+## PM artifact consistency rule
+
+When this skill creates or edits a PM Markdown artifact, apply `/pm-artifact-consistency`:
+- Add or update artifact frontmatter and the project artifact index.
+- Mark diagram type, flow order, participant order, decision nodes, and state transitions as facts owned by this artifact unless the project index says otherwise.
+- After any diagram, flow order, participant, decision, or state change, scan upstream/downstream impact and automatically synchronize low-risk changes in related active artifacts.
+- If synchronization affects frozen, archived, conflicting, or high-risk content, report the affected files and ask before editing them.
+
 ## Preamble (run first)
 
 ```bash

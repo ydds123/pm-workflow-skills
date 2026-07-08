@@ -38,6 +38,14 @@ If it generates runnable prototype code, the code should still go to the user-ag
 
 Never write business artifacts into the skill directory, `~/.gstack/`, or temp directories. If it generates runnable prototype code, the code can go to the agreed target project, but any prototype explanation or process artifact should draft to the session path first. Before writing anything into the project archive path, always ask the user to confirm whether that specific path should be used, because the archive location may need adjustment. After writing, say where the file was written.
 
+## PM artifact consistency rule
+
+When this skill creates or edits a PM Markdown artifact, apply `/pm-artifact-consistency`:
+- Add or update artifact frontmatter and the project artifact index.
+- Mark prototype assumptions, implemented page scope, mock data assumptions, deviations from page specs, and verification notes as facts owned by this artifact unless the project index says otherwise.
+- After any prototype scope, page behavior, field, state, or mock-data assumption change, scan upstream/downstream impact and automatically synchronize low-risk changes in related active artifacts.
+- If synchronization affects frozen, archived, conflicting, or high-risk content, report the affected files and ask before editing them.
+
 ## Preamble (run first)
 
 ```bash

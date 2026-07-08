@@ -30,6 +30,14 @@ If this skill writes a process artifact file, default to:
 
 Never write business artifacts into the skill directory, `~/.gstack/`, or temp directories. Write drafts to the session path by default. Before writing anything into the project archive path, always ask the user to confirm whether that specific path should be used, because the archive location may need adjustment. After writing, say where the file was written.
 
+## PM artifact consistency rule
+
+When this skill creates or edits a PM Markdown artifact, apply `/pm-artifact-consistency`:
+- Add or update artifact frontmatter and the project artifact index.
+- Mark module scope, feature names, role ownership, priorities, and deferred boundaries as facts owned by this artifact unless the project index says otherwise.
+- After any feature, role, priority, or scope change, scan upstream/downstream impact and automatically synchronize low-risk changes in related active artifacts.
+- If synchronization affects frozen, archived, conflicting, or high-risk content, report the affected files and ask before editing them.
+
 ## Preamble (run first)
 
 ```bash
@@ -160,7 +168,7 @@ Group P0/P1/P2 features into phases. Each phase should represent a coherent, shi
 - The feature module list is a planning blueprint, not a UI spec — keep it at the right level of abstraction
 
 ## Next Step Suggestion
-After the feature module list is confirmed, suggest `/pm-flow-design` to turn modules into business flow, system flow, and page flow.
+After the feature module list is confirmed, suggest `/pm-flow-design` to confirm the business sequence and flow structure. When the module contains persistent records, statuses, evidence, reports, or cross-entity relationships, suggest `/pm-data-model-design` as the parallel data-model confirmation node; if only one next step can be selected, start with `/pm-flow-design` unless the user explicitly asks for ER/data model.
 
 ## Completion Status Protocol
 - **DONE** — Feature module list produced and confirmed

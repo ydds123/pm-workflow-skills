@@ -31,6 +31,14 @@ triggers:
 <!-- AUTO-GENERATED from SKILL.md.tmpl — do not edit directly -->
 <!-- Regenerate: bun run gen:skill-docs -->
 
+## PM artifact consistency rule
+
+When this skill creates or edits a PM review artifact, apply `/pm-artifact-consistency`:
+- Add or update artifact frontmatter and the project artifact index.
+- Mark blockers, warnings, backflow targets, page-risk findings, and required upstream fixes as facts owned by this artifact unless the project index says otherwise.
+- If the user asks to fix issues, scan upstream/downstream impact and automatically synchronize low-risk changes in related active artifacts.
+- If synchronization affects frozen, archived, conflicting, or high-risk content, report the affected files and ask before editing them.
+
 ## Preamble (run first)
 
 ```bash

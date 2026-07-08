@@ -48,8 +48,15 @@
 | 06 | PRD | pm-create-prd |
 | 07 | PRD审查 | pm-check-prd |
 | 08 | 设计审查 | pm-design-heuristic-review |
+| .pm | 产物索引 | pm-artifact-consistency |
 
 注：方法模板独立于具体任务，不进入任务文件夹。放在 `pm/` 根级或 skill 目录自身。
+
+## 产物索引
+
+跨文件一致性索引默认放在任务文件夹下的 `.pm/artifact-index.yml`。
+
+如果当前环境不适合创建隐藏目录，可以退化为 `00-产物索引.md`，但仍应保持同样的事实源、上下游、同步触发字段。
 
 ## 草稿 vs 正式
 
